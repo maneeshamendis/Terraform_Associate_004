@@ -20,6 +20,9 @@ Short, practical study notes for Terraform Associate (004), with explanations, w
 | TF004-0062 | Set TRACE logging with TF_LOG | [Read notes](study-notes/maintain-infrastructure/TF004-0015-terraform-trace-logging.md) |
 | TF004-0066 | Experiment with expressions using terraform console | [Read notes](study-notes/cli/TF004-0066-terraform-console.md) |
 | TF004-0067 | Generate nested configuration with dynamic blocks | [Read notes](study-notes/configuration/TF004-0067-dynamic-blocks.md) |
+| TF004-0069 | Re-running terraform apply with no changes | [Read notes](study-notes/cli/TF004-0069-terraform-apply-no-changes.md) |
+| TF004-0070 | Refresh-only plan versus apply | [Read notes](study-notes/state/TF004-0070-refresh-only-plan-vs-apply.md) |
+| TF004-0074 | Backend state locking | [Read notes](study-notes/state/TF004-0074-backend-state-locking.md) |
 
 ## About this repository
 
