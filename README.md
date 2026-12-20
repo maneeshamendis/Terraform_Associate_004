@@ -15,6 +15,9 @@ Short, practical study notes for Terraform Associate (004), with explanations, w
 | TF004-0031 | Export a child module's EC2 public IP | [Read notes](study-notes/modules/TF004-0031-export-child-module-public-ip.md) |
 | TF004-0037 | Declarative Infrastructure as Code | [Read notes](study-notes/iac/TF004-0037-declarative-infrastructure-as-code.md) |
 | TF004-0041 | HCP Terraform workspaces | [Read notes](study-notes/hcp-terraform/TF004-0041-hcp-terraform-workspaces.md) |
+| TF004-0048 | Module input variables are passed explicitly | [Read notes](study-notes/modules/TF004-0048-module-input-variables.md) |
+| TF004-0050 | Object type constraints in HCL | [Read notes](study-notes/configuration/TF004-0050-object-type-constraints.md) |
+| TF004-0062 | Set TRACE logging with TF_LOG | [Read notes](study-notes/maintain-infrastructure/TF004-0015-terraform-trace-logging.md) |
 
 ## About this repository
 
