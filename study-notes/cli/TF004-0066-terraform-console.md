@@ -46,10 +46,8 @@ upper("terraform")
 Result:
 
 ```text
-" TERRAFORM "
+"TERRAFORM"
 ```
-
-(The returned string is `"TERRAFORM"`.)
 
 **Count items in a list**
 
