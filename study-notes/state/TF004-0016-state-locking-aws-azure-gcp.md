@@ -62,7 +62,7 @@ Terraform creates and removes this lock object as it acquires and releases the l
 - The Terraform identity needs permission to list and read/write the state object.
 - With `use_lockfile = true`, it also needs `s3:GetObject`, `s3:PutObject`, and `s3:DeleteObject` on the lock object.
 
-**Important:** DynamoDB-based S3 state locking is deprecated in current Terraform documentation. Prefer S3 native locking for new configurations. Terraform 1.11 made S3 native locking generally available; use a current Terraform release and check compatibility before migrating existing state workflows.
+**Important:** DynamoDB-based S3 state locking is deprecated in current Terraform documentation. Prefer S3 native locking for new configurations. Confirm that the Terraform version used by your team supports the S3 `use_lockfile` argument before enabling it or migrating an existing backend.
 
 ---
 
@@ -117,7 +117,7 @@ terraform {
 
 ### What happens?
 
-The GCS backend coordinates state-writing operations using Google Cloud Storage's object-generation and precondition capabilities. Terraform handles the locking process through the backend; you do not need to add a separate locking argument to the configuration.
+The GCS backend handles state locking internally. Terraform coordinates locking through the backend; you do not need to add a separate locking argument to the configuration.
 
 ### Prerequisites
 
