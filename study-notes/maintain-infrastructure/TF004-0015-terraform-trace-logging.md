@@ -2,7 +2,7 @@
 
 **Exam area:** Maintain infrastructure  
 **Focus:** Terraform CLI logging and troubleshooting  
-**Question ID:** `TF004-0015`
+**Question IDs:** `TF004-0015`, `TF004-0062`
 
 ## Summary
 
@@ -79,6 +79,32 @@ TRACE logs can contain sensitive operational details, request metadata, resource
 - `TF_LOG_TRACE` is not the environment variable used to enable TRACE logging.
 - `TF_LOG=TRACE` enables the logging level.
 - `TF_LOG_PATH` specifies the log file destination; by itself it does not enable logging.
+
+## Q62 — Choose the most verbose logging level
+
+When `TF_LOG_PATH` is already set and the requirement is to capture all debug-level messages and very detailed process logs, set:
+
+```bash
+export TF_LOG=TRACE
+```
+
+`TF_LOG_PATH` only selects the destination file. `TF_LOG=TRACE` selects the verbosity. TRACE is more detailed than DEBUG.
+
+Example:
+
+```bash
+export TF_LOG=TRACE
+export TF_LOG_PATH="$PWD/terraform.log"
+terraform plan
+```
+
+To stop logging in the current shell:
+
+```bash
+unset TF_LOG TF_LOG_PATH
+```
+
+**Exam answer: A — Set `TF_LOG` to `TRACE`.**
 
 ## Official documentation
 
