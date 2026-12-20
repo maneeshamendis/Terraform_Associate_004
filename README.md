@@ -10,6 +10,11 @@ Short, practical study notes for Terraform Associate (004), with explanations, w
 | TF004-0011 | Expose child-module outputs to the root module | [Read notes](study-notes/modules/TF004-0011-child-module-outputs.md) |
 | TF004-0015 | Enable Terraform TRACE logging | [Read notes](study-notes/maintain-infrastructure/TF004-0015-terraform-trace-logging.md) |
 | TF004-0016 | State locking across AWS, Azure and GCP | [Read notes](study-notes/state/TF004-0016-state-locking-aws-azure-gcp.md) |
+| TF004-0019 | Install a third-party provider | [Read notes](study-notes/providers/TF004-0019-install-third-party-provider.md) |
+| TF004-0022 | Refactor resources with moved blocks | [Read notes](study-notes/state/TF004-0022-refactor-with-moved-blocks.md) |
+| TF004-0031 | Export a child module's EC2 public IP | [Read notes](study-notes/modules/TF004-0031-export-child-module-public-ip.md) |
+| TF004-0037 | Declarative Infrastructure as Code | [Read notes](study-notes/iac/TF004-0037-declarative-infrastructure-as-code.md) |
+| TF004-0041 | HCP Terraform workspaces | [Read notes](study-notes/hcp-terraform/TF004-0041-hcp-terraform-workspaces.md) |
 
 ## About this repository
 
