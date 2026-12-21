@@ -84,9 +84,9 @@ provider "aws" {
   region = "eu-west-1"
 }
 
-# Additional AWS provider configuration
+# Additional AWS provider configuration (London)
 provider "aws" {
-  alias  = "ireland_backup"
+  alias  = "london"
   region = "eu-west-2"
 }
 
@@ -95,7 +95,7 @@ resource "aws_s3_bucket" "primary" {
 }
 
 resource "aws_s3_bucket" "backup" {
-  provider = aws.ireland_backup
+  provider = aws.london
   bucket   = "example-backup-bucket"
 }
 ```
