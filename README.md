@@ -23,6 +23,10 @@ Short, practical study notes for Terraform Associate (004), with explanations, w
 | TF004-0069 | Re-running terraform apply with no changes | [Read notes](study-notes/cli/TF004-0069-terraform-apply-no-changes.md) |
 | TF004-0070 | Refresh-only plan versus apply | [Read notes](study-notes/state/TF004-0070-refresh-only-plan-vs-apply.md) |
 | TF004-0074 | Backend state locking | [Read notes](study-notes/state/TF004-0074-backend-state-locking.md) |
+| TF004-0081 | Configure multiple providers correctly | [Read notes](study-notes/providers/TF004-0081-configure-multiple-providers.md) |
+| TF004-0085 | Speculative plans in VCS-driven workspaces | [Read notes](study-notes/hcp-terraform/TF004-0085-vcs-speculative-plans.md) |
+| TF004-0087 | Local backend state-file location | [Read notes](study-notes/state/TF004-0087-local-backend-state-file.md) |
+| TF004-0088 | Terraform module source types | [Read notes](study-notes/modules/TF004-0088-module-source-types.md) |
 
 ## About this repository
 
