@@ -14,7 +14,7 @@ The important distinction is between a proposed change (such as a pull request) 
 
 ## 1. When does a speculative plan run?
 
-In a VCS-connected HCP Terraform workspace, opening a pull request or updating an existing pull request can automatically trigger a speculative plan, depending on the workspace's VCS settings and integration.
+In a VCS-connected HCP Terraform workspace, creating or updating a pull request can automatically trigger a speculative plan when automatic speculative plans are enabled and the workspace is connected to the pull request's destination branch. HCP Terraform will not run a speculative plan for every commit to every branch. For example, the workspace must use a compatible VCS trigger setting; with tab-based triggering, pull-request speculative plans are not automatically triggered.
 
 A speculative plan:
 
@@ -69,9 +69,10 @@ Plan -> approval/auto-apply -> Apply
 ## 5. What should you remember for the exam?
 
 - A speculative plan is a preview, not an apply.
-- Pull requests are commonly used to trigger speculative plans.
-- Merging to the tracked branch triggers a normal run according to workspace settings.
-- VCS integration behaviour can be configured, so do not assume every commit to every branch triggers the same workflow.
+- Creating or updating a pull request can trigger a speculative plan, subject to workspace VCS settings.
+- The workspace must be connected to the pull request's destination branch.
+- A merge into the tracked branch can trigger a normal workspace run, not a speculative pull-request plan.
+- Fork pull requests are not run by default in HCP Terraform, and tab-based trigger settings change this behaviour.
 
 **Exam answer: False.** The statement incorrectly describes speculative plans as being triggered by merging or committing changes. The common speculative-plan trigger is a proposed pull request change.
 
@@ -79,4 +80,4 @@ Plan -> approval/auto-apply -> Apply
 
 - [Trigger HCP Terraform runs from VCS changes](https://developer.hashicorp.com/terraform/cloud-docs/vcs)
 - [Speculative plans](https://developer.hashicorp.com/terraform/cloud-docs/run/remote-operations#speculative-plans)
-- [VCS-driven workflow](https://developer.hashicorp.com/terraform/cloud-docs/run/ui)
+- [VCS-driven workflow and pull request plan trigger rules](https://developer.hashicorp.com/terraform/cloud-docs/workspaces/run/ui)
