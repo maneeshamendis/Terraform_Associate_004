@@ -244,14 +244,23 @@ resource "local_file" "greeting" {
 }
 ```
 
-Then update the root `moved` block to:
+Add a second `moved` block for the rename, and **keep the first block as well**:
 
 ```hcl
+# Original root resource -> child module
+moved {
+  from = local_file.welcome
+  to   = module.message.local_file.welcome
+}
+
+# Resource rename inside the child module
 moved {
   from = module.message.local_file.welcome
   to   = module.message.local_file.greeting
 }
 ```
+
+This creates a chain of address changes. Keeping both mappings also helps users whose state still uses the original root-module address.
 
 Run:
 
@@ -300,7 +309,7 @@ terraform plan
 
 The target address must exist in the updated Terraform configuration. Review the plan before applying any further changes.
 
-The CLI method changes the state immediately when you execute the command. The `moved` block method records the mapping in configuration so Terraform can plan and apply the move.
+The CLI method changes the state immediately when you execute the command. The `moved` block method records the mapping in configuration so Terraform can plan and apply the move. Terraform versions older than v1.1 cannot parse `moved` blocks, so do not leave one in the configuration when using the older CLI workflow.
 
 ## Important points to remember
 
