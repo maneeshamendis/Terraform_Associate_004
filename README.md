@@ -29,6 +29,7 @@ Short, practical study notes for Terraform Associate (004), with explanations, w
 | TF004-0088 | Terraform module source types | [Read notes](study-notes/modules/TF004-0088-module-source-types.md) |
 | TF004-0094 | Keep secrets out of version control | [Read notes](study-notes/security/TF004-0094-keep-secrets-out-of-version-control.md) |
 | TF004-0096 | Force resource replacement with -replace | [Read notes](study-notes/cli/TF004-0096-force-resource-replacement.md) |
+| TF004-0097 | HCP Terraform UI and remote state storage | [Read notes](study-notes/hcp-terraform/TF004-0097-hcp-terraform-ui-and-remote-state.md) |
 | Supplemental | Hands-on lab: move resources with moved blocks | [Read lab](study-notes/state/SUPPLEMENTAL-moving-resources-with-moved-blocks.md) |
 
 ## About this repository
