@@ -28,6 +28,7 @@ Short, practical study notes for Terraform Associate (004), with explanations, w
 | TF004-0087 | Local backend state-file location | [Read notes](study-notes/state/TF004-0087-local-backend-state-file.md) |
 | TF004-0088 | Terraform module source types | [Read notes](study-notes/modules/TF004-0088-module-source-types.md) |
 | TF004-0094 | Keep secrets out of version control | [Read notes](study-notes/security/TF004-0094-keep-secrets-out-of-version-control.md) |
+| TF004-0096 | Force resource replacement with -replace | [Read notes](study-notes/cli/TF004-0096-force-resource-replacement.md) |
 | Supplemental | Hands-on lab: move resources with moved blocks | [Read lab](study-notes/state/SUPPLEMENTAL-moving-resources-with-moved-blocks.md) |
 
 ## About this repository
