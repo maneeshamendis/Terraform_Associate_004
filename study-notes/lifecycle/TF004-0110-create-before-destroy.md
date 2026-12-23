@@ -19,28 +19,9 @@ By default, Terraform often destroys the existing object before creating its rep
 Add a `lifecycle` block inside the resource:
 
 ```hcl
-data "aws_ami" "ubuntu" {
-  most_recent = true
-  owners      = ["099720109477"] # Canonical
-
-  filter {
-    name   = "name"
-    values = ["ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*"]
-  }
-
-  filter {
-    name   = "virtualization-type"
-    values = ["hvm"]
-  }
-}
-
 resource "aws_instance" "web" {
-  ami           = data.aws_ami.ubuntu.id
+  ami           = var.ami_id
   instance_type = "t3.micro"
-
-  tags = {
-    Name = "web-server"
-  }
 
   lifecycle {
     create_before_destroy = true
@@ -105,8 +86,24 @@ variable "aws_region" {
 ### main.tf
 
 ```hcl
+# Look up a current Ubuntu 22.04 AMI in the selected region.
+data "aws_ami" "ubuntu" {
+  most_recent = true
+  owners      = ["099720109477"] # Canonical
+
+  filter {
+    name   = "name"
+    values = ["ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*"]
+  }
+
+  filter {
+    name   = "virtualization-type"
+    values = ["hvm"]
+  }
+}
+
 resource "aws_instance" "web" {
-  ami           = var.ami_id
+  ami           = data.aws_ami.ubuntu.id
   instance_type = "t3.micro"
 
   tags = {
@@ -146,13 +143,11 @@ terraform fmt
 terraform validate
 ```
 
-Provide a valid AMI ID:
+The data source selects a current Canonical Ubuntu 22.04 image in `eu-west-1`. Plan the configuration:
 
 ```bash
 terraform plan
 ```
-
-Replace the example AMI ID with a real AMI available in your region.
 
 Apply the configuration:
 
