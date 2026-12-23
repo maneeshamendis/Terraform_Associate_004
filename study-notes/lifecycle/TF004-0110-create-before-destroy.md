@@ -20,7 +20,7 @@ Add a `lifecycle` block inside the resource:
 
 ```hcl
 resource "aws_instance" "web" {
-  ami           = var.ami_id
+  ami           = "ami-0123456789abcdef0" # Replace with a valid AMI ID
   instance_type = "t3.micro"
 
   lifecycle {
@@ -174,9 +174,7 @@ aws_instance.web
 For a safe learning exercise, you can explicitly request replacement without changing the AMI:
 
 ```bash
-terraform plan \
-  -replace="aws_instance.web" \
-  -var="ami_id=ami-0123456789abcdef0"
+terraform plan -replace="aws_instance.web"
 ```
 
 Review the plan. With `create_before_destroy = true`, Terraform plans to create the replacement before destroying the current EC2 instance. The replacement action is commonly shown as:
@@ -192,9 +190,7 @@ The `+/-` action order represents create first, then destroy. The exact plan tex
 To perform the replacement after reviewing the plan:
 
 ```bash
-terraform apply \
-  -replace="aws_instance.web" \
-  -var="ami_id=ami-0123456789abcdef0"
+terraform apply -replace="aws_instance.web"
 ```
 
 Terraform creates the new instance first. Once creation succeeds, it can destroy the old instance.
