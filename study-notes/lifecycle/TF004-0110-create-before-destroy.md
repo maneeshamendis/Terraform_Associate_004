@@ -19,8 +19,23 @@ By default, Terraform often destroys the existing object before creating its rep
 Add a `lifecycle` block inside the resource:
 
 ```hcl
+data "aws_ami" "ubuntu" {
+  most_recent = true
+  owners      = ["099720109477"] # Canonical
+
+  filter {
+    name   = "name"
+    values = ["ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*"]
+  }
+
+  filter {
+    name   = "virtualization-type"
+    values = ["hvm"]
+  }
+}
+
 resource "aws_instance" "web" {
-  ami           = var.ami_id
+  ami           = data.aws_ami.ubuntu.id
   instance_type = "t3.micro"
 
   tags = {
@@ -85,10 +100,6 @@ variable "aws_region" {
   default     = "eu-west-1"
 }
 
-variable "ami_id" {
-  description = "A valid Linux AMI ID in the selected AWS region"
-  type        = string
-}
 ```
 
 ### main.tf
@@ -123,7 +134,7 @@ output "public_ip" {
 }
 ```
 
-The AMI ID must be valid in the selected region. You can look up a suitable AMI in AWS or use an existing approved AMI in your account. Make sure your AWS credentials have permission to create and terminate EC2 instances.
+The data source selects the latest matching Ubuntu 22.04 AMI published by Canonical in the selected region. The AWS account must have permission to describe images and create/terminate EC2 instances. This example assumes the selected region/account has a usable default VPC and subnet; in a locked-down VPC, add an appropriate `subnet_id` and security group configuration.
 
 ## 3. Create the first EC2 instance
 
@@ -138,7 +149,7 @@ terraform validate
 Provide a valid AMI ID:
 
 ```bash
-terraform plan -var="ami_id=ami-0123456789abcdef0"
+terraform plan
 ```
 
 Replace the example AMI ID with a real AMI available in your region.
@@ -146,7 +157,7 @@ Replace the example AMI ID with a real AMI available in your region.
 Apply the configuration:
 
 ```bash
-terraform apply -var="ami_id=ami-0123456789abcdef0"
+terraform apply
 ```
 
 Approve the plan. Terraform creates the first EC2 instance.
