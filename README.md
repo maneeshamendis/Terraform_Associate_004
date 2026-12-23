@@ -36,6 +36,7 @@ Short, practical study notes for Terraform Associate (004), with explanations, w
 | TF004-0113 | Generate dependency graphs in Graphviz DOT format | [Read notes](study-notes/cli/TF004-0113-terraform-graph-dot.md) |
 | TF004-0117 | Resource preconditions and postconditions | [Read notes](study-notes/configuration/TF004-0117-resource-preconditions.md) |
 | TF004-0118 | Select Git tags for modules with ref | [Read notes](study-notes/modules/TF004-0118-git-module-tag-ref.md) |
+| TF004-0126 | Find the largest value in a list with max() | [Read notes](study-notes/configuration/TF004-0126-max-list-argument-expansion.md) |
 | Supplemental | Hands-on lab: move resources with moved blocks | [Read lab](study-notes/state/SUPPLEMENTAL-moving-resources-with-moved-blocks.md) |
 | Supplemental | Scripted CLI commands as Infrastructure as Code | [Read notes](study-notes/iac/SUPPLEMENTAL-scripted-cli-infrastructure-as-code.md) |
 
