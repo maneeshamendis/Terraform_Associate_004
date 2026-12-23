@@ -31,8 +31,9 @@ Short, practical study notes for Terraform Associate (004), with explanations, w
 | TF004-0096 | Force resource replacement with -replace | [Read notes](study-notes/cli/TF004-0096-force-resource-replacement.md) |
 | TF004-0097 | HCP Terraform UI and remote state storage | [Read notes](study-notes/hcp-terraform/TF004-0097-hcp-terraform-ui-and-remote-state.md) |
 | TF004-0099 | Check formatting recursively without modifying files | [Read notes](study-notes/cli/TF004-0099-terraform-fmt-check-recursive.md) |
-| TF004-0110 | Scripted CLI commands as Infrastructure as Code | [Read notes](study-notes/iac/TF004-0110-scripted-cli-infrastructure-as-code.md) |
+| TF004-0110 | Create replacement before destroy with lifecycle rules | [Read notes](study-notes/lifecycle/TF004-0110-create-before-destroy.md) |
 | Supplemental | Hands-on lab: move resources with moved blocks | [Read lab](study-notes/state/SUPPLEMENTAL-moving-resources-with-moved-blocks.md) |
+| Supplemental | Scripted CLI commands as Infrastructure as Code | [Read notes](study-notes/iac/SUPPLEMENTAL-scripted-cli-infrastructure-as-code.md) |
 
 ## About this repository
 
