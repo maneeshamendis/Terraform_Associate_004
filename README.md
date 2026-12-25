@@ -13,6 +13,7 @@ Short, practical study notes for Terraform Associate (004), with explanations, w
 | TF004-0019 | Install a third-party provider | [Read notes](study-notes/providers/TF004-0019-install-third-party-provider.md) |
 | TF004-0022 | Refactor resources with moved blocks | [Read notes](study-notes/state/TF004-0022-refactor-with-moved-blocks.md) |
 | TF004-0031 | Export a child module's EC2 public IP | [Read notes](study-notes/modules/TF004-0031-export-child-module-public-ip.md) |
+| TF004-0036 | Remote backend mapping to one or multiple HCP Terraform workspaces | [Read notes](study-notes/hcp-terraform/TF004-0036-remote-backend-workspace-mapping.md) |
 | TF004-0037 | Declarative Infrastructure as Code | [Read notes](study-notes/iac/TF004-0037-declarative-infrastructure-as-code.md) |
 | TF004-0041 | HCP Terraform workspaces | [Read notes](study-notes/hcp-terraform/TF004-0041-hcp-terraform-workspaces.md) |
 | TF004-0048 | Module input variables are passed explicitly | [Read notes](study-notes/modules/TF004-0048-module-input-variables.md) |
